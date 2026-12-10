@@ -8,6 +8,8 @@ A Firefox WebExtension that adds an image context-menu item named **Save image a
 
 To use it, simply right click on an image, and find the "Save image as format" button, hover over it, and then pick what format you would like.
 
+If Firefox asks for site access, or image saving fails after an update, open `about:addons`, select **Save Image as Format**, and enable website access under **Permissions**. Then try saving the image again.
+
 The conversion happens on your device in the extension background page, so no data is sent anywhere. The extension fetches the selected image, decodes it in Firefox, draws it to a canvas, converts it to the chosen output format, and starts a normal Firefox download prompt.
 
 I (codex) made this extension because I was tired of downloading corrupted images, or having to use web converting sites and downloading the image multiple times, blah blah blah... so I came up with this to solve my problems!

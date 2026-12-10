@@ -65,6 +65,7 @@ browser.menus.onClicked.addListener((info) => {
     console.error("Save Image as Format failed:", error);
     browser.notifications?.create({
       type: "basic",
+      iconUrl: browser.runtime.getURL("assets/icon.svg"),
       title: "Save Image as Format",
       message: error.message || "Unable to convert this image."
     });
@@ -122,6 +123,12 @@ async function fetchImageBlob(srcUrl) {
   if (srcUrl.startsWith("data:")) {
     const response = await fetch(srcUrl);
     return response.blob();
+  }
+
+  const { protocol, hostname } = new URL(srcUrl);
+  if ((protocol === "http:" || protocol === "https:") &&
+      !(await browser.permissions.contains({ origins: [`${protocol}//${hostname}/*`] }))) {
+    throw new Error("Allow site access for Save Image as Format in about:addons → Permissions, then try again.");
   }
 
   const response = await fetch(srcUrl, {

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Save Image as Format",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Convert an image locally in Firefox and download it as PNG, JPEG, WebP, GIF, AVIF, or BMP.",
   "icons": {
     "48": "assets/icon.svg",
@@ -11,7 +11,9 @@
     "menus",
     "contextMenus",
     "downloads",
-    "notifications",
+    "notifications"
+  ],
+  "host_permissions": [
     "<all_urls>"
   ],
   "background": {
